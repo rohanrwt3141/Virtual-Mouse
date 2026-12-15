@@ -1,7 +1,10 @@
 import math
-import cv2 as cv
-import mediapipe as mp
-import pyautogui as pt
+import os
+
+if os.environ.get("DISPLAY"):
+    import pyautogui as pt
+else:
+    pt = None
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
