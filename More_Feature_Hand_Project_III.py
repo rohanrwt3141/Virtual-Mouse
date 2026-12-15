@@ -1,18 +1,24 @@
 import math
-import os
-
-if os.environ.get("DISPLAY"):
-    import pyautogui as pt
-else:
-    pt = None
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
+import os
+import cv2 as cv
+import mediapipe as mp
 
-MODEL_PATH = "/home/rohan/PyCharmMiscProject/.venv/OpenCV/hand_landmarker.task"
+try:
+    import pyautogui as pt
+except Exception:
+    pt = None
 
-pt.PAUSE = 0          # no hidden delay after each mouse action
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+MODEL_PATH = os.path.join(
+    BASE_DIR,
+    "hand_landmarker.task"
+)
 
+if pt is not None:
+    pt.PAUSE = 0
 def dist(a, b):
     return math.hypot(a.x - b.x, a.y - b.y)
 
