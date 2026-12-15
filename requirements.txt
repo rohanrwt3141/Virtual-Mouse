@@ -1,6 +1,7 @@
 streamlit
+opencv-contrib-python-headless
 mediapipe
+streamlit-webrtc
+av
 numpy
-pandas
-scikit-learn
-pyautogui
+pillow
